@@ -1,0 +1,51 @@
+\subsection{Transformer as the Inference Mechanism}
+
+Up to this point, we have seen how the authors of TabPFN construct a prior distribution by generating synthetic datasets and use it to train a model to perform Bayesian inference. The next question is: what kind of model can learn this inference procedure?
+
+In recent years, the Transformer architecture \cite{vaswani2017attention} has become one of the most widely used building blocks in deep learning and foundation models, powering influential systems such as BERT \cite{devlin2018bert}, GPT-3 \cite{brown2020gpt3}, Vision Transformer (ViT) \cite{dosovitskiy2020vit}, and CLIP \cite{radford2021clip}. In the context of PFNs \cite{muller2021transformersbayesian}, the authors observed that Transformers are capable of performing Bayesian-like inference through in-context learning (ICL). This observation naturally motivates the use of a Transformer as the core architecture for learning the inference mechanism in tabular prediction tasks.
+
+Unlike sentences, which are the typical inputs for Transformer models, tabular data is organized as rows of samples where each cell corresponds to a different feature of that sample. This raises an important question: how should tabular data be represented so that the Transformer can attend to the relationships within the table?
+
+Consider a simple dataset with three features:
+
+\begin{table}[H]
+\centering
+\begin{tabular}{c c c c}
+\hline
+\textbf{Id} & \textbf{Age} & \textbf{Income} & \textbf{Spending} \\
+\hline
+1 & 28 & 1694 & 1106 \\
+2 & 32 & 2301 & 1200 \\
+3 & 19 & 817 & 630 \\
+\hline
+\end{tabular}
+\caption{A simple example of tabular data.}
+\end{table}
+
+In this example, the income of a person may depend on their age, while spending may depend on both age and income. From this observation, we can derive a simple intuition: a cell within a row should participate in relationships with other features in the same row. Therefore, an appropriate input representation should allow the model to capture interactions between features belonging to the same sample.
+
+Additionally, to determine whether an income value of 2301 is high or low, or to understand its distribution, each value should also "attend" to the other values in the same column. This allows the model to capture the overall distribution and characteristics of the feature—for example, that ages, incomes, spendings are never negative.
+
+Therefore, each cell in the table is represented individually and participates in two stages of attention:
+
+\begin{itemize}
+    \item \textbf{Row-wise attention:} each cell attends to all other features in the same row, capturing interactions between features within a single sample.
+    \item \textbf{Column-wise attention:} each cell attends to the same feature across other rows, capturing the distribution and characteristic of that feature across the dataset.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{figures/two_stages_attention.png}
+    \caption{Illustration of row-wise and column-wise attention.}
+    \label{fig:tabular_tokenization}
+\end{figure}
+
+Based on this intuition, each cell $(i,j)$ could be represented with the following token embedding:
+
+\begin{equation}
+\text{Token}_{i,j} = \mathrm{ValueProj}(x_{i,j}) + \mathrm{FeatureEmbed}(j) + \mathrm{RowEmbed}(i)
+\end{equation}
+
+where $\mathrm{ValueProj}(x_{i,j})$ projects the raw value of cell $(i,j)$ into the embedding space, $\mathrm{FeatureEmbed}(j)$ is a learned embedding representing the feature (column) $j$, and $\mathrm{RowEmbed}(i)$ is an optional embedding representing the sample (row) $i$. 
+
+This way allows the transformer to capture both feature interactions within a sample and feature distributions across samples while remaining permutation-invariant with respect to rows and columns.

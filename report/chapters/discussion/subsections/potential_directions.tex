@@ -1,0 +1,16 @@
+\subsection{Potential Directions to Address Limitations}
+
+To address distribution shift in TabPFN, emerging approaches have focused on improving robustness under distribution shift via posterior adjustment and context-aware adaptation strategies.
+
+\subsubsection{Test-Time Posterior Adjustment for Label Shift}
+
+One approach focuses on mitigating label shift through test-time posterior adjustment. \textbf{The DistPFN method} \cite{distpfn2026} rescales predicted class probabilities by reducing the influence of the training prior (i.e., the class distribution observed in the context) and emphasizing the model’s posterior predictions. This adjustment is performed entirely at inference time, without modifying the model architecture or requiring additional training.
+
+An extension, DistPFN-T, incorporates temperature scaling to adaptively control the strength of the adjustment based on the discrepancy between the prior and posterior distributions. This allows the method to remain effective across varying degrees of distribution shift, improving robustness under label shift while maintaining performance in standard i.i.d. settings.
+
+\subsubsection{Drift-Resilient In-Context Learning under Temporal Shift}
+
+Another line of work addresses broader forms of distribution shift, particularly temporal drift. \textbf{The Drift-Resilient TabPFN} \cite{helli2026driftresilient} approach modifies the in-context learning process to better account for evolving data distributions over time. Rather than treating all context examples uniformly, it prioritizes samples that are more relevant to the current test distribution, such as more recent observations.
+
+By aligning the conditioning context with the target distribution, this approach improves generalization under temporal shifts without fundamentally altering the TabPFN architecture. This highlights the importance of context selection and weighting in enhancing the robustness of in-context learning models when deployed in non-stationary environments.
+

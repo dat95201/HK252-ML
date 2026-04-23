@@ -1,0 +1,124 @@
+\subsection{Casual Generative Process in details}
+
+\subsubsection{The Graph Structure Sampling}
+
+From the previous examples, it can be seen that a dataset in TabPFN is generated from a structural causal model (SCM), where both the functional relationships and the underlying causal graph may vary across tasks. The next step is to clarify how this causal graph $G$ is constructed.
+
+\noindent In this setting, each SCM is associated with a directed acyclic graph (DAG) $G$ \cite{cormen2009introduction}, which determines the parent set $\mathrm{PA}_G(i)$ for every variable. The graph itself is sampled using a procedure known as \emph{growing network with redirection}, a form of preferential attachment that produces scale-free networks. Such graphs are characterized by uneven connectivity, where a small number of nodes have many connections while most nodes have relatively few, a property commonly observed in real-world data.
+
+\noindent The sampled graph may either form a single connected component or consist of multiple disjoint subgraphs. When a subgraph is not connected to the target node, the corresponding variables become marginally independent of the target. This effectively introduces irrelevant features into the dataset, reflecting realistic scenarios in tabular learning where not all variables are informative.
+
+\vspace{0.5em}
+\noindent \textbf{Controlling Graph Complexity.}
+The complexity of the sampled DAG is governed by two main hyperparameters: the number of nodes $N$ and the redirection probability $P$.
+
+\noindent The number of nodes $N$ controls the overall size of the graph and is sampled from a log-uniform distribution:
+\begin{equation}
+    \log N \sim \mathcal{U}(a, b),
+\end{equation}
+where $a$ and $b$ define the lower and upper bounds of the graph size.
+
+\noindent The redirection probability $P$ determines how edges are formed during the graph construction process and is sampled from a Gamma distribution:
+\begin{equation}
+    P \sim \Gamma(\alpha, \beta),
+\end{equation}
+where $\alpha$ and $\beta$ are the shape and rate parameters.
+
+\noindent Intuitively, larger values of $N$ lead to graphs with more variables, while smaller values of $P$ tend to produce denser graphs with more edges. By varying these hyperparameters, a wide range of causal structures can be generated, from sparse to highly interconnected systems.
+
+\subsubsection{Computational Edge Mappings}
+
+Given a sampled causal graph, the next step is to specify how information propagates along its edges. Recall that in an SCM, each node is generated from its parent variables through a deterministic function. In this implementation, both nodes and samples are represented as vectors in $\mathbb{R}^d$, and each structural function $f_i$ is realized through a set of computational modules applied along the edges.
+
+\noindent Instead of using a single fixed functional form, several types of transformations are employed to introduce diversity in the generated data. These transformations can be grouped into four main categories:
+
+\vspace{0.5em}
+\noindent \textbf{1. Small Neural Networks}
+
+One way to model the relationship between variables is through simple neural transformations. Concretely, an input vector $x \in \mathbb{R}^d$ is first projected linearly:
+\begin{equation}
+    x' = Wx + b,
+\end{equation}
+where $W \in \mathbb{R}^{d \times d}$ is initialized using Xavier initialization and $b \in \mathbb{R}^d$ is a bias term. The result is then passed through an element-wise nonlinear activation function. The choice of activation is randomized from a diverse set, including identity, logarithm, sigmoid, absolute value, sine, hyperbolic tangent, rank transformation, squaring, power functions, smooth ReLU, step functions, and modulo operations. This variability allows the model to simulate a wide range of nonlinear relationships.
+
+\vspace{0.5em}
+\noindent \textbf{2. Categorical Feature Discretization}
+
+To mimic categorical variables, continuous vectors are discretized into a finite set of categories. This is done by assigning each vector to the index of its nearest neighbour among a set of randomly sampled prototype vectors $\{p_1, \dots, p_K\}$. The number of categories $K$ is sampled from a rounded Gamma distribution (with a minimum of two categories). 
+
+\noindent Since subsequent computations require continuous representations, these discrete indices are mapped back into vectors using a second set of embeddings $\{p'_1, \dots, p'_K\}$. In this way, the pipeline alternates between discrete and continuous representations while preserving compatibility with downstream computations.
+
+\vspace{0.5em}
+\noindent \textbf{3. Decision Tree Transformations}
+
+In addition to neural transformations, rule-based dependencies are also incorporated. For some edges, a subset of input features is selected, and decision rules are applied based on thresholding these features. The structure of these decision trees (e.g., selected features and split thresholds) is randomly sampled. This introduces piecewise-defined and non-smooth relationships, which are common in real-world tabular data.
+
+\vspace{0.5em}
+\noindent \textbf{4. Noise Injection}
+
+Finally, stochasticity is introduced at each edge by adding Gaussian noise:
+\begin{equation}
+    \varepsilon \sim \mathcal{N}(0, \sigma^2 I).
+\end{equation}
+This ensures that the generated data is not purely deterministic and better reflects the variability observed in practical settings.
+
+\vspace{0.5em}
+\noindent Together, these computational modules define flexible and diverse functional mappings between variables, enabling the SCM to generate a broad range of data distributions with varying degrees of nonlinearity, discreteness, and noise.
+
+\subsubsection{Initialization Data Sampling}
+
+Once the causal graph and edge mappings are defined, data generation proceeds by sampling noise variables and propagating them through the SCM. For each sample to be generated, noise values $\varepsilon$ are first assigned to the root nodes of the DAG (i.e., nodes without parents). These values are then propagated through the graph via the previously defined transformations.
+
+\noindent The initialization noise $\varepsilon$ is sampled using one of three possible mechanisms:
+\begin{itemize}
+    \item \textbf{Normal noise:} $\varepsilon \sim \mathcal{N}(0, \sigma_\varepsilon^2)$, where $\sigma_\varepsilon^2$ controls the variance.
+    \item \textbf{Uniform noise:} $\varepsilon \sim \mathcal{U}(-a, a)$, where $a$ determines the range.
+    \item \textbf{Mixed noise:} for each root node, either a normal or uniform distribution is selected at random.
+\end{itemize}
+
+\noindent This variability in noise distributions allows the generated data to exhibit different statistical properties across datasets.
+
+\vspace{0.5em}
+\noindent \textbf{Introducing Sample Dependencies.}
+In addition to independent sampling, some datasets are constructed to exhibit dependencies between samples. This is achieved by first selecting a subset of prototype samples $\{x_1^*, \dots, x_M^*\}$, where $M = \rho n$ is a fraction of the dataset size.
+
+\noindent Each generated sample $x_i$ is then formed as a convex combination of these prototypes:
+\begin{equation}
+    x_i = \sum_{j=1}^{M} \alpha_{ij} x_j^*, \quad \text{with} \quad \sum_{j} \alpha_{ij} = 1.
+\end{equation}
+
+\noindent The weights $\alpha_{ij}$ are sampled from a multinomial distribution:
+\begin{equation}
+    \alpha_i \sim \text{Multinomial}(\beta),
+\end{equation}
+where the temperature parameter $\beta$ controls the degree of dependence. Intuitively, smaller values of $\beta$ concentrate the weights on a few prototypes (leading to stronger dependencies), while larger values produce more uniform mixtures and thus weaker dependencies.
+
+\vspace{0.5em}
+\noindent \textbf{Post-processing of Generated Data.}
+After the data has been generated, additional transformations are applied to better reflect real-world tabular datasets. These post-processing steps are applied randomly and may include:
+
+\begin{itemize}
+    \item \textbf{Feature warping:} nonlinear transformations (e.g., Kumaraswamy warping) are applied to distort feature distributions, introducing non-Gaussian characteristics.
+    
+    \item \textbf{Quantization:} continuous features are discretized into $K$ bins, where $K$ is randomly chosen. Each value is mapped to the index of the interval it falls into, simulating binned or categorical representations commonly used in practice.
+    
+    \item \textbf{Missing values:} to simulate incomplete datasets, a fraction $\rho_{\text{miss}}$ of entries is randomly masked as missing. This is done under the \emph{missing completely at random} (MCAR) assumption, meaning each value is independently removed with probability $\rho_{\text{miss}}$.
+\end{itemize}
+
+\vspace{0.5em}
+\noindent Overall, these steps introduce additional variability in the generated datasets, including differences in noise structure, inter-sample dependence, feature distributions, and missingness patterns. This diversity is crucial for exposing the model to a wide range of realistic data scenarios during training.
+
+\subsubsection{Target Generation}
+
+At this point, one might wonder: once all variables have been generated by the SCM, how is the prediction target defined, and what exactly are we trying to learn?
+
+After generating the feature variables, one of them is selected to serve as the prediction target. This defines the supervised learning task \cite{liu2012supervised} associated with the dataset.
+
+\noindent For regression tasks, a continuous feature is randomly chosen (before any post-processing) and used directly as the target variable. 
+
+\noindent For classification tasks, a categorical feature is selected instead. To keep the problem tractable, only features with at most 10 categories are considered, which effectively limits the number of classes in the generated classification tasks.
+
+\noindent This design implies that the target variable is not generated separately, but rather corresponds to one of the nodes in the underlying SCM. As a result, predicting the target can be interpreted as learning to infer one variable from others within the same causal system.
+
+\noindent Although the number of classes is limited in this setup, it can be extended by training on datasets with more categories or by applying standard multi-class decomposition strategies such as one-vs-rest, one-vs-one, or error-correcting output codes (ECOC).
+

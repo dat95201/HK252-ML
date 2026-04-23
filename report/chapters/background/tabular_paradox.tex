@@ -1,0 +1,33 @@
+\subsection{Tabular Learning Paradox}
+
+Deep learning has achieved remarkable success in domains such as computer vision and natural language processing. In computer vision, convolutional neural networks such as AlexNet \cite{krizhevsky2012alexnet} and ResNet \cite{he2015resnet} have achieved breakthrough performance on large-scale benchmarks such as ImageNet. In natural language processing, transformer-based models including BERT \cite{devlin2018bert} and GPT-3 \cite{brown2020gpt3} have established new state-of-the-art results on widely used benchmarks such as GLUE and SQuAD.
+
+However, this success has not translated consistently to tabular data. In practice, classical machine learning methods—especially tree-based ensemble models such as Gradient Boosting Decision Trees (GBDT) and Random Forests—often outperform neural networks on tabular prediction tasks. Large-scale empirical studies confirm this observation. For example, an extensive benchmark across 45 tabular datasets shows that tree-based models remain state-of-the-art on many medium-sized tabular problems, even when neural networks are carefully tuned \cite{shwartz2022tabular}.
+
+The reason for this phenomenon lies largely in the mismatch between the inductive biases of neural networks and the statistical properties of tabular data. Tree-based models possess several properties that align well with tabular datasets.
+
+First, tree-based models perform implicit feature selection by splitting only on informative variables. This makes them robust to irrelevant or noisy features, which are common in real-world tabular datasets. Second, decision tree ensembles can naturally represent irregular or non-smooth decision boundaries through hierarchical partitions of the feature space. For example, a simple decision tree can represent a piecewise function of the form:
+
+\begin{equation}
+f(x) =
+\begin{cases}
+y_1, & x < t \\
+y_2, & x \ge t
+\end{cases}
+\end{equation}
+
+where $t$ is a split threshold. Such piecewise structures allow tree-based models to capture heterogeneous patterns and feature interactions commonly observed in tabular data.
+
+In contrast, neural networks typically learn smooth functional mappings of the form
+
+\begin{equation}
+f(x) = \sigma(Wx + b)
+\label{eq:nn}
+\end{equation}
+
+where $x \in \mathbb{R}^d$ denotes the input feature vector,
+$W \in \mathbb{R}^{k \times d}$ is the weight matrix,
+$b \in \mathbb{R}^k$ is a bias vector, and
+$\sigma(\cdot)$ is a nonlinear activation function applied element-wise. This imposes continuity and smoothness assumptions that may not match the irregular structure of many tabular prediction tasks.
+
+As a result, tree-based methods often exhibit inductive biases that are better aligned with tabular datasets. This observation highlights the central role of inductive bias in determining model performance.

@@ -1,0 +1,58 @@
+\subsection{Neural Architecture in details}
+
+\subsubsection{TabPFN Architectural Layers}
+
+To implement the inter-sample and inter-feature attention strategies established in the previous section, TabPFN refines the standard Transformer encoder stack. It maps the tabular grid directly into a set of distinct vectors, facilitating a highly specialized flow of operations. This detailed breakdown highlights the core components of the network's internal structure. The data flow through the architecture follows a structured pipeline:
+
+\noindent \textbf{1. Input Pre-processing} 
+
+All input features are mapped to floating-point values. Categorical variables are transformed into integers. Subsequently, each feature $j$ undergoes $z$-normalization:
+\begin{equation}
+    \hat{x}_{i,j} = \frac{x_{i,j} - \mu_j}{\sigma_j}
+\end{equation}
+where $\mu_j$ and $\sigma_j$ are the mean and standard deviation of feature $j$ calculated across the training set.
+
+\noindent \textbf{2. Missing values} 
+
+Missing values are handled by setting the corresponding input to zero after normalization and augmenting each cell with an additional binary indicator that specifies whether the value was originally missing.
+
+\noindent \textbf{3. Linear Encoding} 
+
+These normalized values are projected into an embedding space using simple linear encoders to form the initial latent representations.
+
+\noindent \textbf{4. Dual Attention Mechanism} 
+
+Each Transformer layer consists of two distinct attention sub-layers as described in Fig.~\ref{fig:tabular_tokenization}:
+\begin{itemize}
+    \item \textbf{Attention over Features (Row-wise):} Operates separately on each row to capture interactions between different features of the same sample.
+    \item \textbf{Attention over Samples (Column-wise):} Operates separately on each column to capture the distribution and context of a feature across different samples.
+\end{itemize}
+
+\noindent \textbf{5. Processing and Optimization} 
+
+Following the attention stages, an MLP (Multi-Layer Perceptron) sub-layer is applied for further feature transformation. Each sub-layer (row-attention, column-attention, and MLP) is followed by:
+\begin{itemize}
+    \item \textbf{Residual Addition:} $x_{out} = x_{in} + \text{Sublayer}(x_{in})$ to prevent vanishing gradients.
+    \item \textbf{Half-precision Layer Normalization:} Ensures numerical stability and computational efficiency by using 16-bit floating-point operations.
+\end{itemize}
+
+% Add image
+
+\subsubsection{Architectural Enhancements}
+
+In addition to the base architecture, several design choices are introduced to improve efficiency and generalization.
+
+First, instead of encoding a single feature per token, \textit{multiple features can be grouped into a single representation}. Empirical results show that encoding two features per token often leads to better performance, and this configuration is adopted in the default TabPFN model.
+
+Second, while inter-feature attention follows a standard fully connected mechanism, \textit{inter-sample attention is constrained such that test samples can only attend to training samples and not to other test samples}. This design prevents information leakage and ensures that predictions remain independent across test instances.
+
+To further distinguish features with similar statistical properties, a random feature embedding is added to each feature representation. Specifically, a random vector is projected through a learned linear layer and added to all embeddings corresponding to that feature, enabling the model to differentiate features beyond their raw values.
+
+Finally, to improve computational efficiency during inference, the key and value representations of training samples are precomputed and cached. A modified multi-query attention mechanism is employed for inter-sample attention, where test samples share a reduced set of key-value pairs. This significantly reduces memory usage while maintaining performance.
+
+\subsubsection{Computational Complexity and Pre-processing} 
+
+The computational complexity of the architecture scales quadratically with both the number of samples $n$ and the number of features $m$, resulting in a time complexity of $O(n^2 + m^2)$. In contrast, the memory requirement grows linearly with the size of the dataset, i.e., $O(n \cdot m)$.
+
+
+

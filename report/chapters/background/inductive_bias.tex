@@ -1,0 +1,8 @@
+\subsection{Inductive Bias in Tabular Learning}
+
+Inductive bias refers to the assumptions that a learning algorithm makes about the structure of the data in order to generalize beyond the training examples. These assumptions play a central role in the success of modern machine learning models.
+
+For example, in computer vision, convolutional neural networks (CNN) \cite{oshea2015cnn} exploit spatial locality and translation invariance through convolutional filters. This inductive bias reflects the fact that visual patterns such as edges or textures can appear at different locations in an image. Similarly, transformer-based models \cite{vaswani2017attention} in natural language processing rely on sequential structure and contextual dependencies between tokens, allowing them to effectively model language data.
+
+However, tabular datasets typically lack such strong structural regularities. Features in tabular data are often heterogeneous and unordered, and the relationships between variables may vary significantly across tasks. As a result, identifying appropriate inductive biases for tabular learning remains a challenging problem.
+

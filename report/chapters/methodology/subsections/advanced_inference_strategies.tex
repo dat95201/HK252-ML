@@ -1,0 +1,23 @@
+\subsection{Advanced Inference Strategies}
+
+In addition to the core inference procedure, several higher-level strategies can be applied to improve the robustness and predictive performance of TabPFN in practical settings. These techniques operate at the data and model orchestration level rather than modifying the underlying model itself.
+
+\vspace{0.5em}
+\subsubsection{Data Grouping via Random Trees}
+
+To better handle heterogeneous datasets, the training data can be partitioned into smaller and more homogeneous subsets prior to applying TabPFN. This is achieved using a randomized decision tree, constructed with feature and sample bootstrapping and optimized using a standard impurity criterion such as Gini impurity.
+
+Each leaf node of the tree defines a subset of the training data. A separate TabPFN model is then applied to each subset, effectively creating a collection of local models specialized to different regions of the feature space. During inference, a test sample is passed through the same decision tree to identify the corresponding leaf node, and the prediction is produced by the TabPFN model associated with that subset.
+
+To ensure that each local model is trained on a sufficiently informative dataset, a relatively large minimum leaf size is enforced (e.g., between 500 and 2{,}000 samples). This approach leverages the strong performance of TabPFN on small datasets while improving its ability to scale to larger and more diverse data distributions.
+
+\vspace{0.5em}
+\subsubsection{Portfolio-Based Hyperparameter Ensembling (PHE)}
+
+To further enhance predictive performance, TabPFN can be combined with a portfolio-based ensembling strategy over multiple model configurations. Instead of relying on a single configuration, a predefined set of TabPFN variants is evaluated using repeated holdout validation.
+
+The evaluation proceeds sequentially under a fixed time budget. Each model in the portfolio is assessed on different train--validation splits, and this process is repeated multiple times to obtain robust performance estimates. Based on these evaluations, predictions from all candidate models are aggregated using a weighted arithmetic mean.
+
+The ensemble weights are determined using greedy ensemble selection (GES), an iterative procedure that incrementally constructs an ensemble by selecting models that most improve validation performance. As GES typically yields sparse weight assignments, models with zero weights are discarded. The remaining models are then retrained on the full dataset, and their predictions are combined using the learned weights.
+
+Compared to selecting a single best configuration, this ensembling approach generally leads to improved predictive accuracy and stability. Moreover, due to the sparsity induced by GES, the final ensemble often remains computationally efficient at inference time.

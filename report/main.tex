@@ -1,0 +1,78 @@
+\documentclass{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\usepackage{parskip}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{pgfplots}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{xcolor}
+
+\lstdefinestyle{pythonstyle}{
+    language=Python,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue!70!black}\bfseries,
+    commentstyle=\color{gray!80!black}\itshape,
+    stringstyle=\color{green!50!black},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    stepnumber=1,
+    numbersep=8pt,
+    frame=single,
+    framerule=0.5pt,
+    backgroundcolor=\color{gray!5},
+    tabsize=2,
+    breaklines=true,
+    showstringspaces=false
+}
+
+\lstset{style=pythonstyle}
+\usepackage[a4paper,
+left=2.5cm,
+right=2.5cm,
+top=2.5cm,
+bottom=2.5cm]{geometry}
+\bibliographystyle{unsrt}
+
+\title{Understanding TabPFN: Reproduction, Limitations, and Robustness under Distribution Shift}
+\author{Dat Nguyen}
+\date{March 2026}
+
+\begin{document}
+
+\maketitle
+
+\textit{Abstract} — Tabular data remains a dominant format in many real-world machine learning applications. Despite the success of deep learning in other domains, classical algorithms such as Gradient Boosting Decision Trees and Random Forests often outperform neural networks on tabular tasks, a phenomenon commonly referred to as the tabular learning paradox. 
+
+Prior-Data Fitted Networks (PFNs) have recently emerged as a promising approach by training models on large collections of synthetically generated datasets, enabling in-context learning for tabular prediction. The work “Accurate Predictions on Small Data with a Tabular Foundation Model” introduces TabPFN, a transformer-based model designed to achieve strong performance on small tabular datasets.
+
+In this report, we reproduce key aspects of the TabPFN methodology and experimental setup, and provide a detailed analysis of its design, including the synthetic data prior and inference procedure. Beyond reproduction, we examine practical limitations of TabPFN, particularly in terms of scalability and efficiency. Furthermore, we identify its vulnerability under distribution shift, especially label shift, where the model tends to bias predictions toward the training context distribution.
+
+Finally, we discuss recent approaches that address these limitations, including test-time posterior adjustment and drift-aware in-context learning, highlighting potential directions for improving the robustness of tabular foundation models.
+
+\newpage \input{chapters/introduction}
+
+\newpage \input{chapters/related_work/related_work}
+
+\newpage \input{chapters/background/background}
+
+\newpage \input{chapters/methodology/methodology}
+
+\newpage \input{chapters/experiment/experiment}
+
+\newpage \input{chapters/discussion/discussion}
+
+% \input{chapters/conclusion}
+
+\newpage
+\bibliographystyle{plain}
+
+\bibliography{references}
+
+\end{document}

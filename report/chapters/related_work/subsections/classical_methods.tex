@@ -1,0 +1,25 @@
+\subsection{Classical Methods for Tabular Data}
+
+\subsubsection{Tree-based methods}
+
+Tree-based methods are widely regarded as the most effective class of models for tabular data due to their ability to capture non-linear feature interactions with minimal preprocessing. Decision Trees \cite{breiman1984classification} recursively partition the feature space to construct interpretable models, but they are prone to overfitting.
+
+To address this limitation, ensemble methods have been proposed to improve generalization. In particular, boosting-based approaches such as Gradient Boosting Machines (GBM) \cite{friedman2001greedy} iteratively refine predictions by fitting models to residual errors. Modern implementations including XGBoost \cite{chen2016xgboost}, LightGBM \cite{ke2017lightgbm}, and CatBoost \cite{prokhorenkova2018catboost} have become the de facto standard for tabular learning due to their scalability and strong empirical performance.
+
+Despite their success, these methods typically require careful hyperparameter tuning and retraining for each dataset, limiting their ability to generalize across tasks.
+
+
+\subsubsection{Random Forest}
+
+Random Forests \cite{breiman2001random} extend decision trees through bagging and feature randomness, constructing an ensemble of decorrelated trees trained on bootstrapped samples. By averaging predictions, Random Forests reduce variance and improve robustness compared to single decision trees.
+
+Compared to boosting methods, Random Forests are less sensitive to hyperparameters and are more stable in practice, making them a strong baseline for tabular tasks. However, they often underperform gradient boosting methods in terms of predictive accuracy, particularly on structured datasets with complex feature interactions.
+
+
+\subsubsection{Linear \& kernel methods}
+
+Linear models, such as linear and logistic regression, remain fundamental baselines for tabular data due to their simplicity, interpretability, and efficiency. However, their expressiveness is limited when dealing with complex, non-linear relationships.
+
+Kernel methods, including Support Vector Machines (SVMs) \cite{cortes1995support}, extend linear models by implicitly mapping data into high-dimensional feature spaces, enabling non-linear decision boundaries. While effective in moderate-scale settings, kernel methods typically suffer from poor scalability with respect to the number of samples, limiting their applicability to large tabular datasets.
+
+Overall, while linear and kernel methods provide strong theoretical foundations, their practical performance often falls short compared to modern ensemble methods on real-world tabular benchmarks.

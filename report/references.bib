@@ -1,0 +1,267 @@
+# 1. Introduction ====================================
+@article{shwartz2022tabular,
+  title={Why do tree-based models still outperform deep learning on tabular data?},
+  author={Shwartz-Ziv, Ravid and Armon, Amitai},
+  journal={arXiv preprint arXiv:2207.08815},
+  year={2022}
+}
+
+@article{ye2024closerlook,
+  title={A Closer Look at Deep Learning on Tabular Data},
+  author={Ye, Han-Jia and Liu, Si-Yang and Cai, Hao-Run and Zhou, Qi-Le and Zhan, De-Chuan},
+  journal={arXiv preprint arXiv:2407.00956},
+  year={2024}
+}
+
+@article{muller2021transformersbayesian,
+  title={Transformers Can Do Bayesian Inference},
+  author={Müller, Samuel and Hollmann, Noah and Pineda Arango, Sebastian and Grabocka, Josif and Hutter, Frank},
+  journal={arXiv preprint arXiv:2112.10510},
+  year={2021}
+}
+
+@article{hollmann2022tabpfn,
+  title={TabPFN: A Transformer That Solves Small Tabular Classification Problems in a Second},
+  author={Hollmann, Noah and M{\"u}ller, Samuel and Eggensperger, Katharina and Hutter, Frank},
+  journal={arXiv preprint arXiv:2207.01848},
+  year={2022}
+}
+
+@article{hollmann2025tavpfnv2,
+  title={Accurate Predictions on Small Data with a Tabular Foundation Model},
+  author={Hollmann, Noah and M{\"u}ller, Samuel and Purucker, Lennart and Krishnakumar, Arjun and K{\"o}rfer, Max and Hoo, Shi Bin and Schirrmeister, Robin Tibor and Hutter, Frank},
+  journal={Nature},
+  volume={637},
+  pages={319--326},
+  year={2025},
+  doi={10.1038/s41586-024-08328-6}
+}
+
+# 2. Related Work ====================================
+@book{breiman1984classification,
+  title={Classification and Regression Trees},
+  author={Breiman, Leo and Friedman, Jerome and Olshen, Richard and Stone, Charles},
+  year={1984},
+  publisher={Wadsworth}
+}
+
+@article{breiman2001random,
+  title={Random Forests},
+  author={Breiman, Leo},
+  journal={Machine Learning},
+  volume={45},
+  number={1},
+  pages={5--32},
+  year={2001}
+}
+
+@article{friedman2001greedy,
+  title={Greedy Function Approximation: A Gradient Boosting Machine},
+  author={Friedman, Jerome H.},
+  journal={Annals of Statistics},
+  volume={29},
+  number={5},
+  pages={1189--1232},
+  year={2001}
+}
+
+@inproceedings{chen2016xgboost,
+  title={XGBoost: A Scalable Tree Boosting System},
+  author={Chen, Tianqi and Guestrin, Carlos},
+  booktitle={Proceedings of the 22nd ACM SIGKDD},
+  year={2016}
+}
+
+@inproceedings{ke2017lightgbm,
+  title={LightGBM: A Highly Efficient Gradient Boosting Decision Tree},
+  author={Ke, Guolin and Meng, Qi and Finley, Thomas and others},
+  booktitle={NeurIPS},
+  year={2017}
+}
+
+@inproceedings{prokhorenkova2018catboost,
+  title={CatBoost: unbiased boosting with categorical features},
+  author={Prokhorenkova, Liudmila and Gusev, Gleb and Vorobev, Aleksandr and others},
+  booktitle={NeurIPS},
+  year={2018}
+}
+
+@article{cortes1995support,
+  title={Support-Vector Networks},
+  author={Cortes, Corinna and Vapnik, Vladimir},
+  journal={Machine Learning},
+  volume={20},
+  number={3},
+  pages={273--297},
+  year={1995}
+}
+
+@article{shwartz2017opening,
+  title={Opening the Black Box of Deep Neural Networks via Information},
+  author={Shwartz-Ziv, Ravid and Tishby, Naftali},
+  journal={arXiv preprint arXiv:1703.00810},
+  year={2017}
+}
+
+@inproceedings{arik2021tabnet,
+  title={TabNet: Attentive Interpretable Tabular Learning},
+  author={Arik, Sercan O. and Pfister, Tomas},
+  booktitle={AAAI},
+  year={2021}
+}
+
+@inproceedings{huang2020tabtransformer,
+  title={TabTransformer: Tabular Data Modeling Using Contextual Embeddings},
+  author={Huang, Xin and Khetan, Ashish and Cvitkovic, Milos and Karnin, Zohar},
+  booktitle={NeurIPS},
+  year={2020}
+}
+
+@inproceedings{gorishniy2021revisiting,
+  title={Revisiting Deep Learning Models for Tabular Data},
+  author={Gorishniy, Yury and Rubachev, Ivan and Khrulkov, Valentin and Babenko, Artem},
+  booktitle={NeurIPS},
+  year={2021}
+}
+
+@inproceedings{popov2019neural,
+  title={Neural Oblivious Decision Ensembles for Deep Learning on Tabular Data},
+  author={Popov, Sergey and Morozov, Stanislav and Babenko, Artem},
+  booktitle={ICLR},
+  year={2019}
+}
+
+@article{probst2019hyperparameters,
+  title={Hyperparameters and tuning strategies for random forest},
+  author={Probst, Philipp and Wright, Marvin N. and Boulesteix, Anne-Laure},
+  journal={WIREs Data Mining and Knowledge Discovery},
+  volume={9},
+  number={3},
+  year={2019}
+}
+
+# 3. Background ======================================
+@inproceedings{krizhevsky2012alexnet,
+  title={ImageNet Classification with Deep Convolutional Neural Networks},
+  author={Krizhevsky, Alex and Sutskever, Ilya and Hinton, Geoffrey E.},
+  booktitle={Advances in Neural Information Processing Systems},
+  year={2012}
+}
+
+@article{he2015resnet,
+  title={Deep Residual Learning for Image Recognition},
+  author={He, Kaiming and Zhang, Xiangyu and Ren, Shaoqing and Sun, Jian},
+  journal={arXiv preprint arXiv:1512.03385},
+  year={2015}
+}
+
+@article{devlin2018bert,
+  title={BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding},
+  author={Devlin, Jacob and Chang, Ming-Wei and Lee, Kenton and Toutanova, Kristina},
+  journal={arXiv preprint arXiv:1810.04805},
+  year={2018}
+}
+
+@article{brown2020gpt3,
+  title={Language Models are Few-Shot Learners},
+  author={Brown, Tom B. and Mann, Benjamin and Ryder, Nick and Subbiah, Melanie and Kaplan, Jared and Dhariwal, Prafulla and Neelakantan, Arvind and Shyam, Pranav and Sastry, Girish and Askell, Amanda and Agarwal, Sandhini and Herbert-Voss, Ariel and Krueger, Gretchen and Henighan, Tom and Child, Rewon and Ramesh, Aditya and Ziegler, Daniel and Wu, Jeffrey and Winter, Clemens and Hesse, Christopher and Chen, Mark and Sigler, Eric and Litwin, Mateusz and Gray, Scott and Chess, Benjamin and Clark, Jack and Berner, Christopher and McCandlish, Sam and Radford, Alec and Sutskever, Ilya and Amodei, Dario},
+  journal={arXiv preprint arXiv:2005.14165},
+  year={2020}
+}
+
+@article{oshea2015cnn,
+  title={An Introduction to Convolutional Neural Networks},
+  author={O'Shea, Keiron and Nash, Ryan},
+  journal={arXiv preprint arXiv:1511.08458},
+  year={2015}
+}
+
+@inproceedings{vaswani2017attention,
+  title={Attention Is All You Need},
+  author={Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and
+          Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N.
+          and Kaiser, Lukasz and Polosukhin, Illia},
+  booktitle={Advances in Neural Information Processing Systems},
+  year={2017}
+}
+
+# 4. Methodology =====================================
+
+@article{pearl1995causal,
+  title={Causal diagrams for empirical research},
+  author={Pearl, Judea},
+  journal={Biometrika},
+  volume={82},
+  number={4},
+  pages={669--688},
+  year={1995}
+}
+
+@article{dosovitskiy2020vit,
+  title={An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale},
+  author={Dosovitskiy, Alexey and Beyer, Lucas and Kolesnikov, Alexander and Weissenborn, Dirk and Zhai, Xiaohua and Unterthiner, Thomas and Dehghani, Mostafa and Minderer, Matthias and Heigold, Georg and Gelly, Sylvain and Uszkoreit, Jakob and Houlsby, Neil},
+  journal={arXiv preprint arXiv:2010.11929},
+  year={2020}
+}
+
+@article{radford2021clip,
+  title={Learning Transferable Visual Models From Natural Language Supervision},
+  author={Radford, Alec and Kim, Jong Wook and Hallacy, Chris and Ramesh, Aditya and Goh, Gabriel and Agarwal, Sandhini and Sastry, Girish and Askell, Amanda and Mishkin, Pamela and Clark, Jack and Krueger, Gretchen and Sutskever, Ilya},
+  journal={arXiv preprint arXiv:2103.00020},
+  year={2021}
+}
+
+@incollection{liu2012supervised,
+  title={Supervised Learning},
+  author={Liu, Qiong and Wu, Ying},
+  booktitle={Encyclopedia of Machine Learning},
+  publisher={Springer},
+  year={2012},
+  doi={10.1007/978-1-4419-1428-6_451}
+}
+
+@book{cormen2009introduction,
+  title={Introduction to Algorithms},
+  author={Cormen, Thomas H. and Leiserson, Charles E. and Rivest, Ronald L. and Stein, Clifford},
+  year={2009},
+  publisher={MIT Press}
+}
+
+@book{bishop2006pattern,
+  title={Pattern Recognition and Machine Learning},
+  author={Bishop, Christopher M.},
+  year={2006},
+  publisher={Springer}
+}
+
+@article{kingma2014adam,
+  title={Adam: A Method for Stochastic Optimization},
+  author={Kingma, Diederik P. and Ba, Jimmy},
+  journal={arXiv preprint arXiv:1412.6980},
+  year={2014}
+}
+
+@book{golub2013matrix,
+  title={Matrix Computations},
+  author={Golub, Gene H. and Van Loan, Charles F.},
+  year={2013},
+  publisher={Johns Hopkins University Press}
+}
+
+# 5. Experiment ======================================
+
+# 6. Discussion ======================================
+
+@article{distpfn2026,
+  title={DistPFN: Test-Time Posterior Adjustment for Tabular Foundation Models under Label Shift},
+  author={Anonymous},
+  journal={Under review as a conference paper at ICLR 2026},
+  year={2026}
+}
+
+@article{helli2026driftresilient,
+  title={Drift-Resilient TabPFN: In-Context Learning under Temporal Distribution Shifts on Tabular Data},
+  author={Helli, Kai and Schnurr, David and Hollmann, Noah and Müller, Samuel and Hutter, Frank},
+  note={Under review},
+  year={2026}
+}

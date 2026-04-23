@@ -1,0 +1,88 @@
+\subsection{Synthetic Data Prior}
+\label{subsec:synthetic-data-prior}
+
+At this point, we already have an intuitive idea of what the model should learn. The next natural question, however, is how such a model can actually be trained. In particular, two important challenges immediately arise:
+
+\begin{enumerate}
+    \item How can we enumerate all possible functions that exist in the real world, given that the space of functions is essentially infinite?
+    \item Even if we could list them, how could we obtain enough data to learn the distribution of those functions?
+\end{enumerate}
+
+To make this problem tractable, we introduce a simplifying assumption: we impose a prior belief about the structure of the world. Instead of considering all possible functions, we assume that the world is generated from a limited set of function families. More precisely, we define a distribution over families of functions that are capable of representing the types of problems we are interested in solving, such as linear functions, logarithmic functions, exponential functions, and oscillatory functions.
+
+Given these families, we can then construct a generative distribution over functions. For example, we may assume the following prior distribution over function families:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{figures/prior_distribution.png}
+\caption{Example prior distribution over function families.}
+\label{fig:prior_distribution}
+\end{figure}
+
+Within each family, we generate specific functions by sampling their parameters from a probability distribution, typically a Gaussian distribution. 
+For instance, consider the linear family:
+
+\begin{equation}
+y = ax + b
+\end{equation}
+
+Whenever the generative process selects the linear family, we sample
+
+\begin{equation}
+a \sim \mathcal{N}(0,1), \qquad b \sim \mathcal{N}(0,1)
+\end{equation}
+
+This produces a new linear function each time. As a result, our constructed ``world'' may contain a collection of sampled functions such as those shown in Table~\ref{tab:function_prior}.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{c|l|c}
+\hline
+\textbf{Family} & \textbf{Example Functions} & \textbf{Prior Probability} \\
+\hline
+Linear & $0.5x+1.2,\; -1.3x+0.4,\; 2.1x-0.5,\; 0.8x+0.2$ & 40\% \\
+\hline
+Polynomial & $x^2+2x+1,\; -0.5x^3+x,\; 0.3x^2-1$ & 30\% \\
+\hline
+Sinusoidal & $2\sin(1.5x+0.3)$ & 10\% \\
+\hline
+Exponential & $e^{0.5x},\; 1.2e^{-x}$ & 20\% \\
+\hline
+\end{tabular}
+\caption{An example of a prior distribution over function families.}
+\label{tab:function_prior}
+\end{table}
+
+Finally, the synthetic data generation process described above can be illustrated with a simple Python example:
+
+\begin{lstlisting}[language=Python, caption={Simple illustration of sampling functions from a prior and generating synthetic data.}, label={lst:pfn_prior}]
+import numpy as np
+
+# sample a function family
+family = np.random.choice(
+    ["linear", "polynomial", "sinusoidal", "exponential"],
+    p=[0.4, 0.3, 0.1, 0.2]
+)
+
+# instantiate a function
+if family == "linear":
+    a, b = np.random.normal(0, 1, size=2)
+    f = lambda x: a*x + b
+
+elif family == "polynomial":
+    a, b, c = np.random.normal(0, 1, size=3)
+    f = lambda x: a*x**2 + b*x + c
+
+elif family == "sinusoidal":
+    A, w, phi = np.random.normal(0, 1, size=3)
+    f = lambda x: A*np.sin(w*x + phi)
+
+elif family == "exponential":
+    a = np.random.normal(0, 1)
+    f = lambda x: np.exp(a*x)
+
+# generate synthetic dataset
+x = np.random.uniform(-3, 3, size=20)
+noise = np.random.normal(0, 0.1, size=20)
+y = f(x) + noise
+\end{lstlisting}

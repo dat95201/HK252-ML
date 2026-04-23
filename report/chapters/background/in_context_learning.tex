@@ -1,0 +1,5 @@
+\subsection{Connection to In-Context Learning}
+
+Prior-Data Fitted Networks (PFNs) can be interpreted as performing in-context learning (ICL). Instead of updating model parameters for each new dataset, the model conditions directly on the training data $D_{\text{train}}$ provided as part of the input and predicts outputs for $X_{\text{test}}$ in a single forward pass.
+
+In this view, the training dataset acts as context, and the model learns to infer the relationship between inputs and targets from this context. This enables PFNs to adapt to new tasks without task-specific optimization, effectively performing amortized inference through conditioning on observed data.

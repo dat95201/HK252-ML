@@ -1,0 +1,38 @@
+\subsection{Regression Procedure}
+
+\noindent \textbf{1. Target Normalization}
+
+To enable the model to handle regression tasks with varying scales and target distributions, the continuous targets are first normalized. Specifically, during pre-training, regression targets are transformed using \textit{z-score normalization} to obtain zero mean and unit variance. This standardization ensures that targets across different synthetic datasets lie within a comparable range, thereby stabilizing training.
+
+\noindent At inference time, the same normalization is applied to real-world datasets to align them with the distribution observed during training.
+
+\vspace{0.5em}
+\noindent \textbf{2. Discretization via Quantile Binning}
+
+Instead of directly predicting continuous values, the model reformulates regression as a distribution prediction problem over discretized target intervals. To this end, the target space is partitioned into a fixed number of bins, whose boundaries are determined using quantiles computed from a large collection of datasets sampled from the prior.
+
+\noindent In particular, fine-grained quantiles (e.g., $1/5000$ intervals) are used to construct bin boundaries that reflect the empirical distribution of targets. This results in an adaptive discretization, where each bin corresponds to an approximately equal portion of probability mass.
+
+\noindent The model then predicts a probability distribution over these bins, effectively treating regression as a classification-like task.
+
+\vspace{0.5em}
+\noindent \textbf{3. Feature Transformations}
+
+To further improve robustness to skewed or heavy-tailed distributions, additional monotonic transformations may be applied to the targets. These include power transformations (e.g., Yeo--Johnson), as well as logarithmic or exponential mappings.
+
+\noindent Such transformations help stabilize variance and make the target distribution more amenable to discretization and prediction.
+
+\vspace{0.5em}
+\noindent \textbf{4. Inverse Mapping to Continuous Space}
+
+After obtaining predictions in the discretized space, the outputs are mapped back to the original continuous domain. This is achieved by applying the inverse of all preprocessing transformations, including both normalization and any additional monotonic mappings.
+
+\noindent Importantly, since all applied transformations are strictly monotonic, the ordering of target values is preserved. As a result, inverting the bin boundaries is equivalent to applying the inverse transformation directly to the underlying random variable represented by the predicted distribution.
+
+\vspace{0.5em}
+\noindent \textbf{5. Handling of Boundary Regions}
+
+To ensure that the model can represent values outside the observed range of the discretized bins, special treatment is applied to the boundary regions. In particular, the outermost intervals are extended using distributions with unbounded support (e.g., half-normal distributions), allowing the model to assign probability mass beyond the predefined bin limits.
+
+\noindent This design ensures that the predictive distribution remains flexible and can generalize to unseen target ranges.
+

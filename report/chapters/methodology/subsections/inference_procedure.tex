@@ -1,0 +1,44 @@
+\subsection{Inference Procedure}
+
+\noindent \textbf{1. Ensemble-Based Inference}
+
+At inference time, TabPFN does not rely on a single deterministic forward pass. Instead, it employs a small ensemble of predictors, where each ensemble member applies different transformations to the input data. This strategy improves robustness and predictive performance by reducing variance and mitigating sensitivity to specific input representations.
+
+\noindent Since the model is not strictly permutation invariant with respect to feature ordering, each ensemble member randomly shuffles the order of input features. This procedure approximates permutation invariance and prevents the model from overfitting to a specific feature ordering. 
+
+\noindent For classification tasks, an additional source of diversity is introduced by randomly permuting class labels across ensemble members.
+
+\vspace{0.5em}
+\noindent \textbf{2. Data Preprocessing and Feature Transformations}
+
+Each ensemble member applies a subset of preprocessing techniques to improve the representation of the input data. These transformations are designed to handle varying feature distributions, nonlinear relationships, and heterogeneous data types.
+
+\noindent First, numerical features may be quantized into uniformly spaced values in the interval $[0,1]$, while retaining the original features. This effectively augments the feature space and allows the model to leverage both raw and normalized representations.
+
+\noindent Additional transformations are applied to stabilize feature distributions and improve numerical conditioning. In particular, power transformations such as the Yeo--Johnson transform are used to reduce skewness and approximate normality. Logarithmic and exponential transformations may also be applied to capture nonlinear scaling effects.
+
+\noindent Feature engineering techniques are further used to enrich the representation. These include appending low-dimensional projections obtained via Singular Value Decomposition (SVD) \cite{golub2013matrix}, as well as optionally constructing second-order polynomial features from randomly selected feature pairs to capture feature interactions.
+
+\noindent Categorical features are handled using one-hot encoding. For features with low cardinality, category values may be randomly permuted to increase robustness.
+
+\noindent Finally, basic data cleaning is performed by removing extreme outliers, defined as values exceeding a fixed threshold (e.g., 12 standard deviations from the mean).
+
+\vspace{0.5em}
+\noindent \textbf{3. Prediction Calibration}
+
+To improve the calibration of predictive uncertainty, a temperature scaling mechanism is applied to the model logits prior to the softmax operation. The calibrated predictive distribution is given by:
+\begin{equation}
+    P(y_i \mid x) = \frac{\exp(z_i / T)}{\sum_j \exp(z_j / T)},
+\end{equation}
+where $z_i$ denotes the logits and $T$ is a temperature parameter controlling the sharpness of the distribution.
+
+\noindent Lower values of $T$ produce more confident predictions, while higher values yield softer probability distributions. A fixed temperature is typically used in practice.
+
+\vspace{0.5em}
+\noindent \textbf{4. Additional Mechanisms}
+
+Several additional mechanisms are incorporated to further improve robustness and diversity.
+
+\noindent To ensure that duplicate samples are properly distinguished under the attention mechanism, a unique identifier feature is appended to each sample. This identifier is drawn randomly and allows the model to treat identical feature vectors as distinct inputs.
+
+\noindent Moreover, optional subsampling without replacement may be applied within each ensemble member to increase diversity across predictors. Although these mechanisms are not always enabled by default, they can provide performance improvements in certain settings.

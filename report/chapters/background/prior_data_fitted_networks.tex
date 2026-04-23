@@ -1,0 +1,19 @@
+\subsection{Prior-Data Fitted Networks}
+
+Prior-Data Fitted Networks (PFNs) \cite{muller2021transformersbayesian} are a class of models designed to approximate Bayesian inference through amortized learning over a distribution of synthetic datasets. Instead of fitting a model to a single dataset, PFNs are trained on a large number of datasets sampled from a predefined prior over data-generating processes.
+
+Formally, let $D = (D_{\text{train}}, D_{\text{test}})$ denote a dataset split into training and test subsets. PFNs aim to learn a predictive distribution of the form
+\begin{equation}
+    q_\theta \big( y_{\text{test}} \mid X_{\text{test}}, D_{\text{train}} \big),
+\end{equation}
+where $\theta$ denotes the parameters of the model. The training objective encourages this distribution to approximate the Bayesian posterior predictive distribution induced by the data prior:
+\begin{equation}
+    p \big( y_{\text{test}} \mid X_{\text{test}}, D_{\text{train}} \big).
+\end{equation}
+
+Unlike traditional machine learning approaches, which optimize model parameters separately for each dataset, PFNs learn a single global model that generalizes across tasks. This is achieved by sampling synthetic datasets from a prior distribution and training the model to predict held-out targets conditioned on both training and test inputs.
+
+This training paradigm effectively performs amortized Bayesian inference, where the computational cost of inference is shifted to an offline training phase. As a result, at inference time, PFNs can perform predictions in a single forward pass without requiring iterative optimization or task-specific fine-tuning.
+
+PFNs are closely related to the concept of learning-to-learn, as they explicitly learn from a distribution over tasks rather than a single task instance. This allows them to capture inductive biases induced by the chosen prior, which plays a central role in determining their generalization behavior.
+

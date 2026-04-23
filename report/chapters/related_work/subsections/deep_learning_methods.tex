@@ -1,0 +1,16 @@
+\subsection{Deep Learning for Tabular Data}
+
+\subsubsection{MLP baseline}
+
+Multi-Layer Perceptrons (MLPs) are a natural extension of linear models and serve as a standard deep learning baseline for tabular data. By stacking fully connected layers with non-linear activations, MLPs can model complex feature interactions beyond linear relationships.
+
+However, despite their flexibility, MLPs often underperform compared to tree-based methods on tabular datasets \cite{shwartz2017opening}. This limitation is commonly attributed to their inability to effectively exploit the heterogeneous structure of tabular data, such as mixed feature types and irregular feature importance. As a result, vanilla MLPs are typically used as baselines rather than state-of-the-art solutions in tabular learning.
+
+
+\subsubsection{Architecture specialized for tabular}
+
+To address the limitations of generic neural networks, a variety of architectures have been proposed specifically for tabular data. One line of work focuses on incorporating inductive biases tailored to tabular structure. For example, TabNet \cite{arik2021tabnet} employs sequential attention to select relevant features at each decision step, improving interpretability and performance.
+
+Another direction leverages transformer-based architectures. TabTransformer \cite{huang2020tabtransformer} applies self-attention to contextualize categorical embeddings, while FT-Transformer \cite{gorishniy2021revisiting} demonstrates that carefully designed transformer models can achieve competitive performance on tabular benchmarks.
+
+More recently, architectures such as NODE \cite{popov2019neural} introduce differentiable decision tree structures within neural networks, bridging the gap between deep learning and tree-based methods. Despite these advances, specialized neural architectures still often require careful tuning and may not consistently outperform gradient boosting methods across diverse tabular tasks.

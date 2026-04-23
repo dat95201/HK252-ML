@@ -1,0 +1,29 @@
+\subsection{Training Procedure}
+
+\noindent \textbf{1. Training Objective}
+
+The training procedure of a Prior-Data Fitted Network (PFN) is formulated as a supervised learning problem over synthetic datasets. Given a dataset split into a training set $D_{\text{train}} = (X_{\text{train}}, y_{\text{train}})$ and a test set $D_{\text{test}} = (X_{\text{test}}, y_{\text{test}})$, the model is trained to predict the targets $y_{\text{test}}$ conditioned on both the test inputs $X_{\text{test}}$ and the training data $D_{\text{train}}$.
+
+\noindent The loss function is defined as the expected negative log-likelihood (cross-entropy) \cite{bishop2006pattern} of the true test targets under the model predictions:
+\begin{equation}
+    \mathcal{L} = \mathbb{E}_{D} \left[ - \log \, q_\theta \big( y_{\text{test}} \mid X_{\text{test}}, D_{\text{train}} \big) \right],
+\end{equation}
+where the expectation is taken over datasets $D$ sampled from the prior.
+
+\noindent Minimizing this objective encourages the model to approximate the Bayesian posterior predictive distribution induced by the prior over datasets. In other words, the PFN learns to perform Bayesian inference implicitly by observing many synthetic tasks during training.
+
+\vspace{0.5em}
+\noindent \textbf{2. Training Setup}
+
+The model is trained for approximately $2 \times 10^6$ optimization steps, using mini-batches of 64 independently sampled datasets. In total, this corresponds to training on roughly $1.3 \times 10^8$ synthetic datasets.
+
+\noindent Each dataset contains a variable number of samples and features. The number of training samples is uniformly sampled up to 2,048, while the validation (test) set size is fixed at 128. The number of features is drawn from a Beta distribution and then linearly scaled to the range 1--160.
+
+\noindent To control memory usage, the total size of each dataset (number of cells in the table) is capped at 75,000. For datasets with many features, this constraint is enforced by reducing the number of samples accordingly.
+
+\vspace{0.5em}
+\noindent \textbf{3. Hyperparameter Selection and Optimization}
+
+The hyperparameters governing the data-generating prior are selected via random search, where each configuration is evaluated on a development set using smaller-scale training runs.
+
+\noindent Model optimization is performed using the \textit{Adam Optimizer} \cite{kingma2014adam} with a learning rate schedule consisting of a linear warm-up phase followed by cosine annealing. Several learning rates in the range $[10^{-4}, 5 \times 10^{-4}]$ are evaluated, and the one yielding the lowest final training loss is selected.

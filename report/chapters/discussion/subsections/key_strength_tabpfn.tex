@@ -1,0 +1,24 @@
+\subsection{Design Advantages and Key Properties}
+
+Drawing from both the methodological design and the empirical results presented above, several key strengths of TabPFN can be identified. These strengths reflect the combined impact of its in-context learning paradigm, synthetic data-driven training strategy, and transformer-based architecture.
+
+\begin{itemize}
+\item \textbf{Strong performance on small datasets.} TabPFN consistently outperforms state-of-the-art methods, particularly on datasets with up to 10{,}000 samples, where conventional deep learning approaches typically struggle.
+
+\item \textbf{Training-free inference via in-context learning.} Unlike standard models that require per-dataset training, TabPFN performs both learning and prediction in a single forward pass by conditioning on the provided dataset.
+
+\item \textbf{Minimal hyperparameter tuning.} The model achieves competitive performance out-of-the-box, eliminating the need for costly hyperparameter optimization commonly required by methods such as gradient boosting.
+
+\item \textbf{High inference efficiency.} TabPFN can produce accurate predictions within seconds, significantly reducing computation time compared to extensively tuned baselines.
+
+\item \textbf{Robustness to challenging tabular characteristics.} The model demonstrates resilience to common issues such as uninformative features, missing values, outliers, and heterogeneous feature types.
+
+\item \textbf{Uncertainty-aware predictions.} TabPFN outputs full predictive distributions rather than point estimates, enabling it to capture uncertainty and model complex, multi-modal target distributions.
+
+\item \textbf{Generative and probabilistic capabilities.} The model supports density estimation and synthetic data generation, allowing it to be used beyond standard supervised prediction tasks.
+
+\item \textbf{Transferable representations and fine-tuning.} Internal representations learned by TabPFN can be reused for downstream tasks, and the model can be fine-tuned to improve performance on related datasets.
+
+\item \textbf{Unified foundation model framework.} By learning from large-scale synthetic data, TabPFN encodes a general-purpose tabular learning algorithm that can be applied across diverse domains without task-specific redesign.
+
+\end{itemize}

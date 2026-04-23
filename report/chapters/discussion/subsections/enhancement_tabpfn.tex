@@ -1,0 +1,28 @@
+\subsection{Extensions and Enhancements of TabPFN}
+
+Before discussing the limitations of TabPFN, it is important to highlight several extensions and enhancements proposed in the original work. These developments expand the capabilities of TabPFN beyond standard tabular prediction, demonstrating its flexibility as a foundation model. In particular, the authors introduce improvements in inference efficiency through advanced ensembling strategies, as well as extend the model to support probabilistic modeling and representation learning. The following subsections summarize these key enhancements.
+
+\subsubsection{Efficient Ensembling with PHE}
+
+To improve inference performance, TabPFN can be extended with a portfolio-based heterogeneous ensembling (PHE) strategy. This approach relies on a predefined portfolio of TabPFN configurations, which are evaluated sequentially under a fixed time budget. Specifically, models from the portfolio are assessed using holdout validation, and once all configurations have been evaluated, the process is repeated with different data splits until the time limit is reached.
+
+After collecting predictions from all evaluated models, an ensemble is constructed by aggregating their outputs through a weighted arithmetic mean. The ensemble weights are determined using greedy ensemble selection (GES), applied over multiple iterations on validation predictions. Models assigned zero weight are subsequently pruned, and the remaining models are retrained on the full dataset before producing the final predictions.
+
+This design follows common practices in AutoML, where GES is often preferred due to its ability to outperform individual models while maintaining a relatively compact ensemble. In addition, repeated holdout validation is adopted instead of cross-validation, motivated by the expectation that TabPFN, due to its in-context learning mechanism, is less prone to overfitting compared to traditionally trained models.
+
+An important consequence of using GES is the sparsity of the resulting weight vector, which leads to a smaller set of contributing models after pruning. Compared to standard ensembling techniques such as bagging, this results in improved inference efficiency, as fewer models are required at prediction time while still benefiting from ensemble performance gains.
+
+\subsubsection{Generative and Representation Learning Capabilities}
+
+\textbf{1. Density Estimation}
+
+TabPFN can be extended to approximate the joint distribution of tabular data, enabling probabilistic modeling beyond standard prediction tasks. Given a dataset $D = {(x_i, y_i)}{i=1}^N$, where $x_i \in \mathbb{R}^d$ and $y_i$ denotes the corresponding target, the objective is to estimate the joint distribution $p(x, y \mid D)$. This is achieved by factorizing the joint distribution into a product of conditional terms over features and the target. In practice, this factorization is approximated using a combination of regression and classification variants of TabPFN, denoted as $q_{\theta}$.
+
+The factorization depends on an ordering of features, which introduces variance in the estimated densities. To mitigate this effect, permutation sampling is applied at inference time, approximating Janossy pooling by averaging predictions across multiple feature orderings. Additionally, since conditioning on an empty feature set is not feasible, the first feature is conditioned on random noise. This formulation yields a tractable approximation of the data likelihood, which can be used for tasks such as anomaly detection and outlier identification.
+
+\textbf{2. Synthetic Data Generation}
+
+Building on the density estimation formulation, TabPFN can be used to generate synthetic tabular data. New samples are produced by sequentially sampling each feature according to the learned factorization of the joint distribution, followed by sampling the target conditioned on the generated features. This process enables the generation of synthetic datasets that preserve the statistical properties of the original data. Such synthetic data can be applied in settings including data augmentation, privacy-preserving data sharing, and simulation of hypothetical scenarios.
+
+\textbf{3. Embeddings}
+In addition to generative capabilities, TabPFN can be used to extract feature representations. Given an input dataset, the model implicitly learns a mapping $f_\theta: \mathbb{R}^d \rightarrow \mathbb{R}^k$ that projects input features into a lower-dimensional embedding space. These embeddings can be obtained from the internal representations of the model, specifically the target-column representations in the final layer. The resulting feature embeddings capture relationships among input variables and can be utilized for downstream tasks such as clustering, retrieval, or as input features for other models.

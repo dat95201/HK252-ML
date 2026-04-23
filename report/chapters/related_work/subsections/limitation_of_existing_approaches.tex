@@ -1,0 +1,10 @@
+\subsection{Limitations of existing approaches}
+
+Despite their strong empirical performance, existing methods for tabular learning exhibit several limitations. 
+Tree-based models, while highly effective, typically require \textbf{dataset-specific training and careful hyperparameter tuning}, limiting their scalability and ability to generalize across tasks~\cite{probst2019hyperparameters}. 
+Similarly, deep learning approaches for tabular data often struggle to consistently outperform gradient boosting methods~\cite{shwartz2017opening, gorishniy2021revisiting} and remain sensitive to architectural choices and training procedures.
+
+More fundamentally, most existing methods are designed to operate on a per-dataset basis, requiring retraining and tuning for each new task. 
+This paradigm fails to leverage shared structure across tasks, leading to repeated training, increased computational cost, and limited ability to transfer knowledge.
+
+These limitations motivate the development of approaches that move beyond dataset-specific training and instead learn across tasks, enabling more efficient adaptation and improved generalization.

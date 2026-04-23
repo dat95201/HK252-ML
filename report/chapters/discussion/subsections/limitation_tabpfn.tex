@@ -1,0 +1,17 @@
+\subsection{Limitations and Open Challenges}
+
+The original work identifies several practical limitations of TabPFN. First, its inference speed can be slower than highly optimized gradient boosting methods such as CatBoost, which may limit its applicability in latency-sensitive settings. Second, the memory usage scales linearly with the dataset size, potentially becoming prohibitive for large-scale data. In addition, empirical evaluations are primarily conducted on datasets with up to 10{,}000 samples and 500 features, leaving the model’s scalability to larger datasets insufficiently explored. These factors suggest challenges in deploying TabPFN in real-world, large-scale environments.
+
+Beyond these reported limitations, an additional vulnerability arises under \textbf{Distribution Shift}. As discussed in \autoref{subsec:synthetic-data-prior}, PFNs assumes a prior distribution over the data-generating process during training. When real-world (test) data deviate from this assumption, the performance of TabPFN can deteriorate sharply, even collapsing in extreme cases, as illustrated in \autoref{fig:distribution-shift}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{figures/distribution_shift.png}
+    \caption{
+    Illustration of distribution shift between the training prior (left) and the test distribution (right). 
+    The model is trained under a specific prior over data-generating processes, while real-world data may deviate significantly from this assumption.
+    }
+    \label{fig:distribution-shift}
+\end{figure}
+
+Recent studies have also highlighted distribution shift as a critical weakness of TabPFN \cite{distpfn2026}, \cite{helli2026driftresilient}. In particular, under label shift—where the class distribution at test time differs from that of the training context—TabPFN tends to bias its predictions toward the majority classes observed in the context. This behavior stems from its in-context learning mechanism, where predictions are implicitly conditioned on the empirical distribution of the provided examples. Consequently, when the training context is not representative of the target distribution, the model’s performance can degrade, indicating limited robustness in such scenarios.
